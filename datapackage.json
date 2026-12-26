@@ -1,0 +1,283 @@
+{
+  "name": "europe-cheese-production",
+  "title": "Cows' Milk Cheese Production by European Country",
+  "description": "Germany made 2.5 million tonnes of cows' milk cheese in 2025, two-fifths more than France, which led until the mid-1990s. Cheese made by dairies in 37 European countries each year, from 1968 for the longest-running, as reported to Eurostat.",
+  "status": "monitored",
+  "keywords": [
+    "cheese production by country",
+    "cheese production Europe",
+    "largest cheese producers in Europe",
+    "cheese statistics",
+    "Germany cheese production",
+    "France cheese production",
+    "dairy products Europe",
+    "Eurostat milk products"
+  ],
+  "licenses": [
+    {
+      "name": "Eurostat reuse notice",
+      "title": "Eurostat: reuse authorised provided the source is acknowledged, with exceptions",
+      "path": "https://ec.europa.eu/eurostat/help/copyright-notice"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Eurostat, Production of main cows' milk products, annual data (apro_mk_cola)",
+      "path": "https://ec.europa.eu/eurostat/databrowser/view/apro_mk_cola/default/table"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 400,
+    "gate": {
+      "dateField": "year",
+      "resources": {
+        "data/cheese-by-country.csv": {
+          "minRows": 1000,
+          "key": [
+            "country_code",
+            "year"
+          ],
+          "maxKeyLoss": 0.02
+        },
+        "data/top-ten.csv": {
+          "minRows": 10,
+          "key": [
+            "country"
+          ],
+          "maxKeyLoss": 1
+        }
+      }
+    }
+  },
+  "resources": [
+    {
+      "name": "top-ten",
+      "path": "data/top-ten.csv",
+      "title": "The ten biggest makers in the latest year, with 20 years earlier",
+      "mediatype": "text/csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country name"
+          },
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Latest year with a figure for every big maker"
+          },
+          {
+            "name": "cheese_thousand_tonnes",
+            "type": "integer",
+            "description": "Cheese made from cows' milk by dairies that year, in thousand tonnes, rounded to a whole number"
+          },
+          {
+            "name": "cheese_thousand_tonnes_20_years_earlier",
+            "type": "integer",
+            "description": "The same 20 years earlier; empty where the country did not report then"
+          }
+        ],
+        "primaryKey": [
+          "country"
+        ]
+      }
+    },
+    {
+      "name": "cheese-by-country",
+      "path": "data/cheese-by-country.csv",
+      "title": "Cheese made in each country, every year since 1968",
+      "mediatype": "text/csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "country_code",
+            "type": "string",
+            "description": "Two-letter ISO 3166 code (Greece is GR and the United Kingdom GB, where Eurostat writes EL and UK)"
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country name"
+          },
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Calendar year"
+          },
+          {
+            "name": "cheese_thousand_tonnes",
+            "type": "number",
+            "description": "Cheese made from cows' milk by dairies, in thousand tonnes; empty where the status says why"
+          },
+          {
+            "name": "status",
+            "type": "string",
+            "description": "Eurostat's note on the figure in words: provisional, estimated, confidential (withheld), break in series, definition differs, not significant; empty when there is no note"
+          }
+        ],
+        "primaryKey": [
+          "country_code",
+          "year"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "germany-france",
+      "title": "Germany overtook France as Europe's biggest maker of cows' milk cheese in 1996",
+      "description": "In 1968 France made half as much again as Germany; in 2025 Germany made 2.5 million tonnes and France 1.8 million. The lines show cows' milk cheese made each year. French output fell from 2013 to 2020 and has partly recovered. Eurostat marks a break in the German figures in 1991, just after reunification.",
+      "resourceName": "cheese-by-country",
+      "specType": "plot",
+      "spec": {
+        "height": 400,
+        "x": {
+          "label": null,
+          "tickFormat": "d"
+        },
+        "y": {
+          "label": "Thousand tonnes of cows' milk cheese",
+          "tickFormat": ",d",
+          "domain": [
+            0,
+            3100
+          ]
+        },
+        "marks": [
+          {
+            "type": "ruleX",
+            "x": "year",
+            "stroke": "#8b929d",
+            "strokeDasharray": "4,4",
+            "tip": false,
+            "staticData": [
+              {
+                "year": 1996
+              }
+            ]
+          },
+          {
+            "type": "line",
+            "x": "year",
+            "y": "cheese_thousand_tonnes",
+            "stroke": "#8b929d",
+            "filter": {
+              "field": "country",
+              "eq": "France"
+            }
+          },
+          {
+            "type": "line",
+            "x": "year",
+            "y": "cheese_thousand_tonnes",
+            "stroke": "#111827",
+            "filter": {
+              "field": "country",
+              "eq": "Germany"
+            }
+          },
+          {
+            "type": "text",
+            "x": "year",
+            "y": "value",
+            "text": "label",
+            "dx": -6,
+            "textAnchor": "end",
+            "staticData": [
+              {
+                "year": 1996,
+                "value": 2500,
+                "label": "1996"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "x": "year",
+            "y": "value",
+            "text": "label",
+            "dy": -14,
+            "textAnchor": "end",
+            "staticData": [
+              {
+                "year": 2025,
+                "value": 2547,
+                "label": "Germany: 2.5 million"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "x": "year",
+            "y": "value",
+            "text": "label",
+            "dy": 20,
+            "textAnchor": "end",
+            "staticData": [
+              {
+                "year": 2025,
+                "value": 1700,
+                "label": "France: 1.8 million"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "top-ten",
+      "title": "Poland has doubled its cheese output in 20 years and passed the Netherlands",
+      "description": "The ten biggest makers of cows' milk cheese in 2025, with a dot for 2005. Poland went from 528,000 to 1.1 million tonnes; Ireland's output also more than doubled, while France's rose 7%. Turkey and Switzerland have no 2005 figure. The United Kingdom made 471,000 tonnes in 2019 but has no figure since.",
+      "resourceName": "top-ten",
+      "specType": "plot",
+      "spec": {
+        "height": 320,
+        "marginLeft": 100,
+        "x": {
+          "label": "Thousand tonnes (dot: 20 years earlier)",
+          "tickFormat": ",d",
+          "domain": [
+            0,
+            3100
+          ]
+        },
+        "y": {
+          "label": null,
+          "grid": false
+        },
+        "marks": [
+          {
+            "type": "barX",
+            "x": "cheese_thousand_tonnes",
+            "y": "country",
+            "fill": "#111827",
+            "sort": "cheese_thousand_tonnes"
+          },
+          {
+            "type": "dot",
+            "x": "cheese_thousand_tonnes_20_years_earlier",
+            "y": "country",
+            "fill": "#8b929d",
+            "r": 4,
+            "filter": {
+              "field": "cheese_thousand_tonnes_20_years_earlier",
+              "notNull": true
+            }
+          },
+          {
+            "type": "text",
+            "x": "cheese_thousand_tonnes",
+            "y": "country",
+            "text": "cheese_thousand_tonnes",
+            "dx": 6,
+            "textAnchor": "start"
+          }
+        ]
+      }
+    }
+  ]
+}

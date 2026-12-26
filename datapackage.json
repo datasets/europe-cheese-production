@@ -230,8 +230,8 @@
     },
     {
       "name": "top-ten",
-      "title": "Poland has doubled its cheese output in 20 years and passed the Netherlands",
-      "description": "The ten biggest makers of cows' milk cheese in 2025, with a dot for 2005. Poland went from 528,000 to 1.1 million tonnes; Ireland's output also more than doubled, while France's rose 7%. Turkey and Switzerland have no 2005 figure. The United Kingdom made 471,000 tonnes in 2019 but has no figure since.",
+      "title": "Poland doubled its cheese output from 2005 to 2025 and passed the Netherlands",
+      "description": "The ten biggest makers of cows' milk cheese in the latest year, with a dot for 20 years earlier. From 2005 to 2025 Poland went from 528,000 to 1.1 million tonnes; Ireland's output also more than doubled, while France's rose 7%. Turkey and Switzerland have no 2005 figure. The United Kingdom made 471,000 tonnes in 2019 but has no figure since.",
       "resourceName": "top-ten",
       "specType": "plot",
       "spec": {
